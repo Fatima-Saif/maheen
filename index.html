@@ -65,7 +65,7 @@
   <script defer src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Custom Matcha & Sakura Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
   <!-- Preconnect for Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,7 +106,7 @@
 
     <!-- Center Peeled Sticker Logo -->
     <a id="fz-logo-link" href="#home" aria-label="Maheen Home">
-      <svg id="fz-logo" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maheen">
+      <svg id="fz-logo" style="pointer-events: none;" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maheen">
         <defs>
           <clipPath id="fz-sil-clip">
             <path d="M 110,12 C 168,12 204,20 207,65 C 210,108 170,118 110,118 C 50,118 12,108 13,65 C 14,22 52,12 110,12 Z"/>
@@ -129,54 +129,56 @@
     </a>
   </header>
 
-  <!-- Right Perforated Zig-Zag Receipt Pull-Tab -->
-  <button id="fz-pull" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="fz-menu">
-    <span id="fz-pull-txt">PULL ME</span>
-  </button>
-
   <!-- Backdrop for receipt menu -->
   <div id="fz-menu-backdrop" aria-hidden="true"></div>
 
-  <!-- Pull-Down Receipt Menu Drawer -->
-  <nav id="fz-menu" aria-label="Menu" aria-hidden="true">
-    <small>MAHEEN RECEIPT &middot; NO. 0001</small>
-    <a href="#why-me" style="--st-bg: #FFFDF9;">
-      <span class="fz-lbl-wrap">
-        <span class="fz-st" aria-hidden="true">&#x26A1;</span>
-        <span>WHY ME</span>
-      </span>
-      <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
-    </a>
-    <a href="#portfolio" style="--st-bg: #FFD90A;">
-      <span class="fz-lbl-wrap">
-        <span class="fz-st" aria-hidden="true">&#x1F4C4;</span>
-        <span>PORTFOLIO</span>
-      </span>
-      <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
-    </a>
-    <a href="#results" style="--st-bg: #E7EEDD;">
-      <span class="fz-lbl-wrap">
-        <span class="fz-st" aria-hidden="true">&#x1F4C8;</span>
-        <span>RESULTS</span>
-      </span>
-      <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
-    </a>
-    <a href="#testimonials" style="--st-bg: #FFFDF9;">
-      <span class="fz-lbl-wrap">
-        <span class="fz-st" aria-hidden="true">&#x1F4AC;</span>
-        <span>REVIEWS</span>
-      </span>
-      <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
-    </a>
-    <a href="mailto:team@falconface.com" style="--st-bg: #9BB07D;">
-      <span class="fz-lbl-wrap">
-        <span class="fz-st" aria-hidden="true">&#x1F48C;</span>
-        <span>CONTACT</span>
-      </span>
-      <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
-    </a>
-    <em>THANK YOU &middot; KEEP IT HUMAN</em>
-  </nav>
+  <!-- Single Unified Pull-Down Receipt Menu + Attached Zig-Zag Tab -->
+  <div id="fz-menu-wrap">
+    <nav id="fz-menu" aria-label="Menu" aria-hidden="true">
+      <small>MAHEEN RECEIPT &middot; NO. 0001</small>
+      <a href="#why-me" style="--st-bg: #FFFDF9;">
+        <span class="fz-lbl-wrap">
+          <span class="fz-st" aria-hidden="true">&#x26A1;</span>
+          <span>WHY ME</span>
+        </span>
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
+      </a>
+      <a href="#portfolio" style="--st-bg: #FFD90A;">
+        <span class="fz-lbl-wrap">
+          <span class="fz-st" aria-hidden="true">&#x1F4C4;</span>
+          <span>PORTFOLIO</span>
+        </span>
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
+      </a>
+      <a href="#results" style="--st-bg: #E7EEDD;">
+        <span class="fz-lbl-wrap">
+          <span class="fz-st" aria-hidden="true">&#x1F4C8;</span>
+          <span>RESULTS</span>
+        </span>
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
+      </a>
+      <a href="#testimonials" style="--st-bg: #FFFDF9;">
+        <span class="fz-lbl-wrap">
+          <span class="fz-st" aria-hidden="true">&#x1F4AC;</span>
+          <span>REVIEWS</span>
+        </span>
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
+      </a>
+      <a href="mailto:team@falconface.com" style="--st-bg: #9BB07D;">
+        <span class="fz-lbl-wrap">
+          <span class="fz-st" aria-hidden="true">&#x1F48C;</span>
+          <span>CONTACT</span>
+        </span>
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
+      </a>
+      <em>THANK YOU &middot; KEEP IT HUMAN</em>
+    </nav>
+
+    <!-- Attached Zig-Zag Receipt Pull-Tab (Moves as one unit with #fz-menu) -->
+    <button id="fz-pull" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="fz-menu">
+      <span id="fz-pull-txt">PULL ME</span>
+    </button>
+  </div>
 
   <!-- =========================================================================
        SECTION 1: HERO (#home) - Ultra Punchy & Gen-Z
@@ -999,7 +1001,7 @@
   </footer>
 
   <!-- Scripts (deferred Lucide runs cleanly on DOMContentLoaded) -->
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js?v=3" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', function () {
       if (window.lucide) lucide.createIcons();

@@ -155,10 +155,9 @@ body {
   background-size: 24px 24px;
 }
 
-/* Off-screen rendering optimization for faster initial paint */
+/* Off-screen rendering optimization disabled for exact anchor scrolling */
 .defer-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 760px;
+  contain: layout style;
 }
 
 /* GPU-friendly organic squircle frame replacing heavy border-radius morph */
@@ -850,15 +849,74 @@ body {
   filter: drop-shadow(0 9px 6px rgba(40, 52, 26, 0.28));
 }
 
-/* Right perforated zig-zag receipt pull-tab */
-#fz-pull {
+#fz-logo,
+#fz-logo * {
+  pointer-events: none;
+}
+
+/* Backdrop for receipt menu (no blur for zero scroll lag) */
+#fz-menu-backdrop {
   position: fixed;
-  right: max(16px, 2vw);
+  inset: 0;
+  z-index: 62;
+  background: rgba(40, 52, 26, 0.32);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+#fz-menu-backdrop.on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Unified sliding wrapper: receipt + attached pull-tab move together as ONE piece */
+#fz-menu-wrap {
+  --fz-tab-h: 70px;
+  position: fixed;
   top: 0;
-  z-index: 65;
+  right: max(16px, 2vw);
+  width: min(92vw, 420px);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+  transform: translate3d(0, calc(-100% + var(--fz-tab-h)), 0);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+#fz-menu-wrap.on {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Receipt drawer body */
+#fz-menu {
+  width: 100%;
+  padding: 14px 22px 20px;
+  border-radius: 0 0 22px 22px;
+  background: var(--fz-sakura);
+  color: var(--fz-ink);
+  box-shadow: 0 16px 30px rgba(40, 52, 26, 0.28), 0 0 0 3px var(--fz-ink);
+  pointer-events: none;
+  max-height: calc(100vh - 82px);
+  overflow-y: auto;
+}
+
+#fz-menu-wrap.on #fz-menu {
+  pointer-events: auto;
+}
+
+/* Attached perforated zig-zag receipt pull-tab */
+#fz-pull {
+  position: relative;
   width: clamp(88px, 9vw, 126px);
-  height: 74px;
-  padding-top: 26px;
+  height: var(--fz-tab-h);
+  margin-top: -2px;
+  padding-top: 24px;
   background: var(--fz-paper);
   color: var(--fz-ink);
   font-family: var(--font-display);
@@ -870,8 +928,8 @@ body {
   cursor: pointer;
   pointer-events: auto;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 75% 82%, 50% 100%, 25% 82%, 0 100%);
-  filter: drop-shadow(0 6px 10px rgba(40, 52, 26, 0.22));
-  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
+  filter: drop-shadow(0 6px 8px rgba(40, 52, 26, 0.2));
+  transition: background-color 0.2s ease, transform 0.18s ease;
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -882,61 +940,17 @@ body {
   position: absolute;
   left: 12px;
   right: 12px;
-  top: 12px;
+  top: 11px;
   border-top: 3px dotted var(--fz-ink);
 }
 
 #fz-pull:hover {
   background: var(--fz-sakura);
-  transform: translateY(4px);
+  transform: translateY(3px);
 }
 
-#fz-pull.on {
+#fz-menu-wrap.on #fz-pull {
   background: var(--fz-sakura);
-  transform: translateY(var(--pull-drop, 468px));
-}
-
-#fz-pull.on:hover {
-  transform: translateY(calc(var(--pull-drop, 468px) + 4px));
-}
-
-/* Pull-down receipt menu drawer */
-#fz-menu-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 62;
-  background: rgba(40, 52, 26, 0.28);
-  backdrop-filter: blur(2px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-#fz-menu-backdrop.on {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-#fz-menu {
-  position: fixed;
-  top: 0;
-  right: max(16px, 2vw);
-  width: min(92vw, 420px);
-  z-index: 70;
-  padding: 14px 22px 22px;
-  border-radius: 0 0 22px 22px;
-  background: var(--fz-sakura);
-  color: var(--fz-ink);
-  box-shadow: 0 18px 34px rgba(40, 52, 26, 0.32), 0 0 0 3px var(--fz-ink);
-  transform: translateY(-108%);
-  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: auto;
-  max-height: calc(100vh - 76px);
-  overflow-y: auto;
-}
-
-#fz-menu.on {
-  transform: translateY(0);
 }
 
 #fz-menu small {
@@ -1322,16 +1336,17 @@ body {
     padding-left: 8px;
     border-left-width: 2px;
   }
-  #fz-pull {
-    width: 84px;
-    height: 62px;
-    padding-top: 22px;
-    font-size: 13px;
-    right: 12px;
-  }
-  #fz-menu {
+  #fz-menu-wrap {
+    --fz-tab-h: 62px;
     right: 10px;
     width: calc(100vw - 20px);
+  }
+  #fz-pull {
+    width: 84px;
+    padding-top: 22px;
+    font-size: 13px;
+  }
+  #fz-menu {
     padding: 12px 18px 18px;
   }
   #fz-menu a {
@@ -1375,9 +1390,11 @@ body {
     top: 8px;
     margin-left: 0;
   }
+  #fz-menu-wrap {
+    --fz-tab-h: 58px;
+  }
   #fz-pull {
     width: 78px;
-    height: 58px;
     padding-top: 21px;
     font-size: 12.5px;
   }

@@ -397,23 +397,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 11. FIZZO-STYLE PULL-DOWN RECEIPT MENU
+  // 11. FIZZO-STYLE UNIFIED PULL-DOWN RECEIPT MENU
   // =========================================================================
+  const fzMenuWrap = document.getElementById('fz-menu-wrap');
   const fzPull = document.getElementById('fz-pull');
   const fzPullTxt = document.getElementById('fz-pull-txt');
   const fzMenu = document.getElementById('fz-menu');
   const fzBackdrop = document.getElementById('fz-menu-backdrop');
+  const fzLogoLink = document.getElementById('fz-logo-link');
 
-  if (fzPull && fzMenu) {
-    const syncPullDrop = () => {
-      const drop = Math.max(0, fzMenu.offsetHeight - 4);
-      fzPull.style.setProperty('--pull-drop', `${drop}px`);
-    };
-
+  if (fzMenuWrap && fzPull && fzMenu) {
     const setMenuOpen = (open) => {
-      syncPullDrop();
-      fzMenu.classList.toggle('on', open);
-      fzPull.classList.toggle('on', open);
+      fzMenuWrap.classList.toggle('on', open);
       if (fzBackdrop) fzBackdrop.classList.toggle('on', open);
       fzPull.setAttribute('aria-expanded', String(open));
       fzPull.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
@@ -421,8 +416,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (fzPullTxt) fzPullTxt.textContent = open ? 'PUT BACK' : 'PULL ME';
     };
 
-    fzPull.addEventListener('click', () => {
-      setMenuOpen(!fzMenu.classList.contains('on'));
+    fzPull.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMenuOpen(!fzMenuWrap.classList.contains('on'));
     });
 
     if (fzBackdrop) {
@@ -430,20 +426,34 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     fzMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => setMenuOpen(false));
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href') || '';
+        setMenuOpen(false);
+        if (href.startsWith('#')) {
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            requestAnimationFrame(() => {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+          }
+        }
+      });
     });
 
+    if (fzLogoLink) {
+      fzLogoLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        setMenuOpen(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && fzMenu.classList.contains('on')) {
+      if (e.key === 'Escape' && fzMenuWrap.classList.contains('on')) {
         setMenuOpen(false);
       }
     });
-
-    window.addEventListener('resize', () => {
-      if (fzMenu.classList.contains('on')) syncPullDrop();
-    });
-
-    syncPullDrop();
   }
 
   // =========================================================================
