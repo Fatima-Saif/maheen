@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAHEEN</title>
+  <meta name="description" content="SaaS content strategist and wordsmith. 3+ years turning tech brands into household names with zero fluff and maximum conversions.">
+  <meta property="og:title" content="MAHEEN">
+  <meta property="og:description" content="SaaS content strategist and wordsmith. 3+ years turning tech brands into household names with zero fluff and maximum conversions.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/maheen-pfp.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" href="assets/images/maheen-pfp.webp" type="image/webp">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            matcha: {
+              50: '#F4F7EE',
+              100: '#E7EEDD',
+              200: '#D0DEC0',
+              300: '#B8CCA3',
+              400: '#A4BC89',
+              500: '#9BB07D',
+              600: '#7F9560',
+              700: '#55683D',
+              800: '#374624',
+              900: '#28341A',
+            },
+            sakura: {
+              50: '#FFF4F7',
+              100: '#FDE8EE',
+              200: '#FCD5DF',
+              300: '#F9B7C7',
+              400: '#F293AA',
+              500: '#E87192',
+              600: '#D54D74',
+              700: '#B03558',
+              800: '#78233C',
+              900: '#661830',
+            },
+            cream: {
+              50: '#FFFDF9',
+              100: '#FAF5ED',
+              200: '#F4ECE0',
+            }
+          },
+          fontFamily: {
+            bubble: ['Fredoka', 'Montserrat', 'sans-serif'],
+            serif: ['Crimson Text', 'Playfair Display', 'Georgia', 'serif'],
+            sans: ['Montserrat', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons (deferred for faster first paint) -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Matcha & Sakura Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Preconnect for Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body class="bg-[#FFFDF9] text-[#28341A] font-sans antialiased selection:bg-[#FCD5DF] selection:text-[#661830] relative overflow-x-clip">
+
+  <!-- Cute Startup Loading Bar -->
+  <div id="mz-loader" role="status" aria-live="polite" aria-label="Loading Maheen portfolio">
+    <div class="mz-loader-brand">
+      <span>MAHEEN</span>
+      <span class="mz-loader-dot" aria-hidden="true"></span>
+    </div>
+    <div class="mz-loader-track" aria-hidden="true">
+      <div class="mz-loader-fill" id="mz-loader-fill"></div>
+    </div>
+    <div class="mz-loader-meta">
+      <span>Loading portfolio...</span>
+      <span id="mz-loader-pct">0%</span>
+    </div>
+  </div>
+
+  <!-- Slim Top Scroll Progress Bar -->
+  <div id="mz-scroll-prog" aria-hidden="true"></div>
+
+  <!-- Floating Elements & Reactions Canvas Containers -->
+  <div id="floatingReactionsContainer"></div>
+  <div id="confettiContainer"></div>
+
+  <!-- ══════════════════════════════════════
+       FIZZO-STYLE FLOATING HEADER & PULL-DOWN RECEIPT MENU
+  ══════════════════════════════════════ -->
+  <header id="fz-nav">
+    <!-- Left Tagline (Dynamic Contrast Adaptation on Dark Footer) -->
+    <div id="fz-tag" style="--tc: #28341A;" aria-hidden="true">
+      <span class="w2">SAAS &amp; ECOMMERCE</span>
+      <span class="w2">CONTENT WRITER</span>
+    </div>
+
+    <!-- Center Peeled Sticker Logo -->
+    <a id="fz-logo-link" href="#home" aria-label="Maheen Home">
+      <svg id="fz-logo" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maheen">
+        <defs>
+          <clipPath id="fz-sil-clip">
+            <path d="M 110,12 C 168,12 204,20 207,65 C 210,108 170,118 110,118 C 50,118 12,108 13,65 C 14,22 52,12 110,12 Z"/>
+          </clipPath>
+          <filter id="fz-peel-shadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="-2" dy="-2" stdDeviation="3" flood-color="#28341A" flood-opacity="0.35"/>
+          </filter>
+        </defs>
+        <!-- Outer cream sticker border + dark matcha body -->
+        <path d="M 110,12 C 168,12 204,20 207,65 C 210,108 170,118 110,118 C 50,118 12,108 13,65 C 14,22 52,12 110,12 Z" fill="#28341A" stroke="#FFFDF9" stroke-width="8"/>
+        <!-- Inner clipped sakura bottom wave + text -->
+        <g clip-path="url(#fz-sil-clip)">
+          <path d="M 0,84 Q 55,70 110,82 T 220,76 L 220,130 L 0,130 Z" fill="#FCD5DF"/>
+          <path d="M 0,92 Q 60,78 118,90 T 220,84 L 220,130 L 0,130 Z" fill="#E87192"/>
+          <text x="110" y="68" text-anchor="middle" dominant-baseline="middle" font-family="Anton, Impact, sans-serif" font-size="48" letter-spacing="1.5" fill="#E7EEDD" transform="rotate(-5 110 66)">MAHEEN</text>
+        </g>
+        <!-- Peeled bottom-right corner flap -->
+        <path d="M 171,113 C 181,105 186,93 190,82 C 199,91 205,94 205,98 C 202,107 188,113 171,113 Z" fill="#FCD5DF" stroke="#E87192" stroke-width="1.5" filter="url(#fz-peel-shadow)"/>
+      </svg>
+    </a>
+  </header>
+
+  <!-- Right Perforated Zig-Zag Receipt Pull-Tab -->
+  <button id="fz-pull" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="fz-menu">
+    <span id="fz-pull-txt">PULL ME</span>
+  </button>
+
+  <!-- Backdrop for receipt menu -->
+  <div id="fz-menu-backdrop" aria-hidden="true"></div>
+
+  <!-- Pull-Down Receipt Menu Drawer -->
+  <nav id="fz-menu" aria-label="Menu" aria-hidden="true">
+    <small>MAHEEN RECEIPT &middot; NO. 0001</small>
+    <a href="#why-me" style="--st-bg: #FFFDF9;">
+      <span class="fz-lbl-wrap">
+        <span class="fz-st" aria-hidden="true">&#x26A1;</span>
+        <span>WHY ME</span>
+      </span>
+      <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
+    </a>
+    <a href="#portfolio" style="--st-bg: #FFD90A;">
+      <span class="fz-lbl-wrap">
+        <span class="fz-st" aria-hidden="true">&#x1F4C4;</span>
+        <span>PORTFOLIO</span>
+      </span>
+      <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
+    </a>
+    <a href="#results" style="--st-bg: #E7EEDD;">
+      <span class="fz-lbl-wrap">
+        <span class="fz-st" aria-hidden="true">&#x1F4C8;</span>
+        <span>RESULTS</span>
+      </span>
+      <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
+    </a>
+    <a href="#testimonials" style="--st-bg: #FFFDF9;">
+      <span class="fz-lbl-wrap">
+        <span class="fz-st" aria-hidden="true">&#x1F4AC;</span>
+        <span>REVIEWS</span>
+      </span>
+      <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
+    </a>
+    <a href="mailto:team@falconface.com" style="--st-bg: #9BB07D;">
+      <span class="fz-lbl-wrap">
+        <span class="fz-st" aria-hidden="true">&#x1F48C;</span>
+        <span>CONTACT</span>
+      </span>
+      <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
+    </a>
+    <em>THANK YOU &middot; KEEP IT HUMAN</em>
+  </nav>
+
+  <!-- =========================================================================
+       SECTION 1: HERO (#home) - Ultra Punchy & Gen-Z
+       ========================================================================= -->
+  <section id="home" class="relative bg-[#FFFDF9] paper-dots pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24 overflow-hidden border-b-2 border-[#28341A]/85">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Left: Catchy Gen-Z Headline & Pill Badges -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+
+          <!-- Main Headline -->
+          <h1 class="mega-title-genz text-[#28341A]">
+            I WRITE SAAS COPY <span class="bubble-title">THAT CONVERTS.</span>
+          </h1>
+
+          <!-- Clear Subtext -->
+          <p class="font-bubble text-base sm:text-xl lg:text-2xl text-[#55683D] font-semibold leading-snug max-w-xl mx-auto lg:mx-0">
+            Clear, research-backed content for B2B SaaS and ecommerce brands that want organic traffic and real customers.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-3">
+            <a href="#portfolio" class="btn-theme-matcha text-xs py-3.5 px-7 sm:px-8">
+              <span>See My Work ↓</span>
+            </a>
+            <a href="https://www.linkedin.com/in/maheen-munawar/" target="_blank" rel="noopener noreferrer" class="btn-theme-sakura text-xs py-3.5 px-7 sm:px-8">
+              <span>LinkedIn →</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Animated Photo Frame with Spinning Stamp -->
+        <div class="lg:col-span-5 relative flex justify-center mt-2 lg:mt-0">
+          <div class="relative w-64 sm:w-72 md:w-80 h-72 sm:h-80 md:h-96">
+            
+            <!-- Continuous Spinning Circular Stamp Badge -->
+            <div class="absolute -top-4 -right-2 sm:-top-6 sm:-right-6 z-30 animate-spin-slow">
+              <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#E87192] border-2 border-[#28341A] shadow-[3px_3px_0px_#28341A] flex items-center justify-center text-white text-center p-1.5 sm:p-2">
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                  <path id="stampCircle" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent"/>
+                  <text font-size="11" font-family="Fredoka" font-weight="bold" fill="#FFFFFF" letter-spacing="1.6">
+                    <textPath href="#stampCircle">✦ SAAS WRITER ✦ 3+ YEARS ✦ </textPath>
+                  </text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Floating Name Badge -->
+            <div class="absolute -bottom-3 -left-2 sm:-bottom-4 sm:-left-6 z-30 animate-float-slow">
+              <span class="neo-sticker sticker-hotpink text-xs sm:text-sm px-3.5 sm:px-4 py-1.5 sm:py-2 shadow-[4px_4px_0px_#28341A]">
+                Maheen Munawar
+              </span>
+            </div>
+
+            <!-- Refined Static Organic Layers (Zero repaint cost) -->
+            <div class="absolute inset-0 bg-[#9BB07D] animate-blob-morph border-2 border-[#28341A] shadow-[0_14px_30px_rgba(40,52,26,0.12),7px_7px_0px_#28341A]"></div>
+            <div class="absolute -inset-2 bg-[#FCD5DF] animate-blob-morph border-2 border-[#28341A] -rotate-3 -z-10"></div>
+            
+            <!-- Profile Photo -->
+            <div class="relative w-full h-full animate-blob-morph overflow-hidden z-20 border-4 border-white bg-[#FCD5DF] flex items-center justify-center">
+              <img 
+                src="assets/images/maheen-pfp.webp" 
+                alt="Maheen - SaaS Wordsmith" 
+                width="400"
+                height="400"
+                fetchpriority="high"
+                decoding="async"
+                class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
+              >
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- =========================================================================
+       SECTION 5: WHY ME? (#why-me) - "LET'S COOK. LET'S SLAY."
+       Massive Gen-Z Typography, Cute Icons & High Energy
+       ========================================================================= -->
+  <section id="why-me" class="defer-section py-16 sm:py-20 lg:py-28 bg-[#FAF5ED] paper-dots border-b-2 border-[#28341A]/85 relative overflow-hidden" aria-label="Why Work With Maheen">
+    
+    <!-- Decorative Floating Sparkles -->
+    <div class="absolute top-12 left-8 text-[#E87192] opacity-40 text-3xl hidden sm:block select-none animate-float-slow">✦</div>
+    <div class="absolute bottom-16 right-8 text-[#9BB07D] opacity-50 text-4xl hidden sm:block select-none animate-float-reverse">★</div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 relative z-10">
+      
+      <!-- Section Header -->
+      <div class="text-center space-y-4 max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FCD5DF] border-2 border-[#28341A] shadow-[2.5px_2.5px_0px_#28341A] text-xs font-bubble font-bold text-[#661830] uppercase tracking-wider">
+          <span>WHY WORK WITH ME</span>
+        </div>
+
+        <h2 class="font-bubble font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight uppercase leading-[0.95] text-[#28341A]">
+          GOOD COPY <span class="bubble-title">SELLS.</span>
+        </h2>
+
+        <p class="font-bubble text-base sm:text-xl text-[#55683D] font-semibold max-w-2xl mx-auto pt-1 leading-snug">
+          Straightforward writing built around your product, your audience, and search intent.
+        </p>
+      </div>
+
+      <!-- Clean Scannable Highlights Grid -->
+      <div class="space-y-5">
+        
+        <!-- Wide Featured Card -->
+        <div class="p-6 sm:p-8 bg-white border-2 border-[#28341A] rounded-2xl shadow-[5px_5px_0px_#28341A] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div class="space-y-2 flex-1">
+              <span class="font-bubble font-bold text-xs uppercase tracking-widest text-[#E87192]">
+                Track Record
+              </span>
+              <h3 class="font-bubble font-bold text-2xl sm:text-3xl text-[#28341A] tracking-tight">
+                3+ years writing for SaaS brands.
+              </h3>
+              <p class="text-sm sm:text-base text-[#55683D] font-medium max-w-xl">
+                Shopify, Klaviyo, Salsify, and Sprout Social. Clean drafts, minimal edits.
+              </p>
+            </div>
+
+            <!-- Brand & Retention Pills -->
+            <div class="flex flex-wrap gap-2 shrink-0 text-xs font-bubble font-bold text-[#28341A]">
+              <span class="bg-[#FAF5ED] px-3.5 py-2 rounded-full border border-[#28341A]">Shopify</span>
+              <span class="bg-[#FCD5DF] px-3.5 py-2 rounded-full border border-[#28341A]">Klaviyo</span>
+              <span class="bg-[#E7EEDD] px-3.5 py-2 rounded-full border border-[#28341A]">Sprout Social</span>
+              <span class="bg-white px-3.5 py-2 rounded-full border border-[#28341A]">90% stay 1+ yr</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2x2 Tight Proof Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          
+          <div class="p-6 bg-[#FDE8EE] border-2 border-[#28341A] rounded-2xl shadow-[4px_4px_0px_#28341A] space-y-2 hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all">
+            <span class="w-9 h-9 rounded-xl bg-white border border-[#28341A] flex items-center justify-center text-[#E87192]">
+              <i data-lucide="share-2" class="w-4 h-4"></i>
+            </span>
+            <h4 class="font-bubble font-bold text-xl sm:text-2xl text-[#28341A]">
+              100K+ shares
+            </h4>
+            <p class="text-sm text-[#55683D] font-medium">
+              Organic reads shared across teams and newsletters.
+            </p>
+          </div>
+
+          <div class="p-6 bg-[#FAF5ED] border-2 border-[#28341A] rounded-2xl shadow-[4px_4px_0px_#28341A] space-y-2 hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all">
+            <span class="w-9 h-9 rounded-xl bg-[#FCD5DF] border border-[#28341A] flex items-center justify-center text-[#661830]">
+              <i data-lucide="zap" class="w-4 h-4"></i>
+            </span>
+            <h4 class="font-bubble font-bold text-xl sm:text-2xl text-[#28341A]">
+              Sold out in 10 mins
+            </h4>
+            <p class="text-sm text-[#55683D] font-medium">
+              One email campaign cleared a client’s entire offer.
+            </p>
+          </div>
+
+          <div class="p-6 bg-white border-2 border-[#28341A] rounded-2xl shadow-[4px_4px_0px_#28341A] space-y-2 hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all">
+            <span class="w-9 h-9 rounded-xl bg-[#E7EEDD] border border-[#28341A] flex items-center justify-center text-[#55683D]">
+              <i data-lucide="lightbulb" class="w-4 h-4"></i>
+            </span>
+            <h4 class="font-bubble font-bold text-xl sm:text-2xl text-[#28341A]">
+              Real business sense
+            </h4>
+            <p class="text-sm text-[#55683D] font-medium">
+              No theory or filler — copy written for actual buyers.
+            </p>
+          </div>
+
+          <div class="p-6 bg-[#E7EEDD] border-2 border-[#28341A] rounded-2xl shadow-[4px_4px_0px_#28341A] space-y-2 hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all">
+            <span class="w-9 h-9 rounded-xl bg-white border border-[#28341A] flex items-center justify-center text-[#55683D]">
+              <i data-lucide="trending-up" class="w-4 h-4"></i>
+            </span>
+            <h4 class="font-bubble font-bold text-xl sm:text-2xl text-[#28341A]">
+              Page 1 rankings
+            </h4>
+            <p class="text-sm text-[#374624] font-medium">
+              SEO-backed writing that still sounds like a person.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Bottom CTA Banner -->
+      <div class="p-6 sm:p-8 bg-[#28341A] text-[#FFFDF9] rounded-3xl border-2 border-[#28341A] shadow-[6px_6px_0px_#E87192] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div class="space-y-1">
+          <span class="text-xs font-bubble font-bold text-[#FCD5DF] uppercase tracking-widest block">
+            NEED CONTENT THAT WORKS?
+          </span>
+          <h3 class="font-bubble font-bold text-2xl sm:text-3xl tracking-tight uppercase">
+            LET'S TALK ABOUT YOUR PROJECT.
+          </h3>
+        </div>
+        <a href="https://www.linkedin.com/in/maheen-munawar/" target="_blank" rel="noopener noreferrer" class="btn-theme-sakura text-xs py-3.5 px-8 shrink-0">
+          <span>Connect on LinkedIn →</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 6: THE RECEIPTS (PORTFOLIO SHOWCASE) (#portfolio)
+       Massive Headings, Clean Categorized Grid, Real Live Links
+       ========================================================================= -->
+  <section id="portfolio" class="defer-section py-16 sm:py-20 lg:py-28 bg-[#FFFDF9] border-b-2 border-[#28341A]/85">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      
+      <!-- Section Title -->
+      <div class="text-center space-y-3 max-w-3xl mx-auto reveal">
+        <span class="neo-sticker sticker-pink text-xs">SELECTED WORK</span>
+        <h2 class="mega-title-genz text-[#28341A]">
+          MY <span class="bubble-title">PORTFOLIO.</span>
+        </h2>
+        <p class="font-bubble text-base sm:text-xl text-[#55683D] font-semibold">
+          Published articles written for SaaS, ecommerce, and marketing brands.
+        </p>
+      </div>
+
+      <!-- ==========================================
+           CATEGORY 01: ECOMMERCE & RETAIL
+           ========================================== -->
+      <div class="bento-card-pink p-6 sm:p-10 space-y-6 reveal">
+        <div class="flex items-center justify-between border-b-2 border-[#28341A] pb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-[#FCD5DF] border-2 border-[#28341A] flex items-center justify-center text-lg">🛒</span>
+            <div>
+              <span class="text-[11px] font-bubble font-bold uppercase text-[#E87192] tracking-wider">CATEGORY 01</span>
+              <h3 class="font-bubble font-black text-xl sm:text-3xl text-[#28341A] uppercase tracking-tight">
+                ECOMMERCE &amp; RETAIL
+              </h3>
+            </div>
+          </div>
+          <span class="neo-sticker sticker-white hidden sm:inline-flex text-[11px]">VERIFIED ARTICLES</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <a href="https://www.shopify.com/enterprise/blog/how-to-increase-conversion-rate" target="_blank" rel="noopener noreferrer" class="portfolio-card group">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bubble font-bold text-[#28341A] bg-[#E7EEDD] px-2.5 py-0.5 rounded-full border border-[#28341A]">Shopify Enterprise</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#28341A] portfolio-arrow transition-transform"></i>
+            </div>
+            <h4 class="font-bubble font-bold text-sm sm:text-base text-[#28341A] group-hover:text-[#E87192] transition-colors mt-2">
+              How to increase conversion rates: 14 tactics for 2024
+            </h4>
+          </a>
+
+          <a href="https://www.shopify.com/blog/what-is-buyer-persona" target="_blank" rel="noopener noreferrer" class="portfolio-card group">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bubble font-bold text-[#28341A] bg-[#E7EEDD] px-2.5 py-0.5 rounded-full border border-[#28341A]">Shopify</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#28341A] portfolio-arrow transition-transform"></i>
+            </div>
+            <h4 class="font-bubble font-bold text-sm sm:text-base text-[#28341A] group-hover:text-[#E87192] transition-colors mt-2">
+              The ultimate guide to creating buyer personas
+            </h4>
+          </a>
+
+          <a href="https://www.shopify.com/blog/forecasting-for-seasonal-businesses" target="_blank" rel="noopener noreferrer" class="portfolio-card group">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bubble font-bold text-[#28341A] bg-[#E7EEDD] px-2.5 py-0.5 rounded-full border border-[#28341A]">Shopify</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#28341A] portfolio-arrow transition-transform"></i>
+            </div>
+            <h4 class="font-bubble font-bold text-sm sm:text-base text-[#28341A] group-hover:text-[#E87192] transition-colors mt-2">
+              How to use seasonal forecasting to grow your business
+            </h4>
+          </a>
+
+          <a href="https://www.salsify.com/blog/social-media-commerce-shopping-renaissance" target="_blank" rel="noopener noreferrer" class="portfolio-card group">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bubble font-bold text-[#661830] bg-[#FDE8EE] px-2.5 py-0.5 rounded-full border border-[#28341A]">Salsify</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#28341A] portfolio-arrow transition-transform"></i>
+            </div>
+            <h4 class="font-bubble font-bold text-sm sm:text-base text-[#28341A] group-hover:text-[#E87192] transition-colors mt-2">
+              Social media commerce &amp; the growing shopping renaissance
+            </h4>
+          </a>
+
+          <a href="https://www.salsify.com/blog/high-converting-product-pages-drive-clicks" target="_blank" rel="noopener noreferrer" class="portfolio-card group">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bubble font-bold text-[#661830] bg-[#FDE8EE] px-2.5 py-0.5 rounded-full border border-[#28341A]">Salsify</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#28341A] portfolio-arrow transition-transform"></i>
+            </div>
+            <h4 class="font-bubble font-bold text-sm sm:text-base text-[#28341A] group-hover:text-[#E87192] transition-colors mt-2">
+              High-converting product pages: drive clicks from search
+            </h4>
+          </a>
+
+          <a href="https://www.gorgias.com/blog/ecommerce-discounts" target="_blank" rel="noopener noreferrer" class="portfolio-card group">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bubble font-bold text-[#28341A] bg-[#FFF0F4] px-2.5 py-0.5 rounded-full border border-[#28341A]">Gorgias</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#28341A] portfolio-arrow transition-transform"></i>
+            </div>
+            <h4 class="font-bubble font-bold text-sm sm:text-base text-[#28341A] group-hover:text-[#E87192] transition-colors mt-2">
+              Ecommerce discounts: a race to the bottom?
+            </h4>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- ==========================================
+           CATEGORY 02: CREATOR ECONOMY & DIGITAL
+           ========================================== -->
+      <div class="bento-card-pink p-6 sm:p-10 space-y-6 reveal">
+        <div class="flex items-center justify-between border-b-2 border-[#28341A] pb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-[#E7EEDD] border-2 border-[#28341A] flex items-center justify-center text-lg">💡</span>
+            <div>
+              <span class="text-[11px] font-bubble font-bold uppercase text-[#7F9560] tracking-wider">CATEGORY 02</span>
+              <h3 class="font-bubble font-black text-xl sm:text-3xl text-[#28341A] uppercase tracking-tight">
+                CREATOR ECONOMY &amp; DIGITAL PRODUCTS
+              </h3>
+            </div>
+          </div>
+          <span class="neo-sticker sticker-pink hidden sm:inline-flex text-[11px]">CREATOR SAAS</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <a href="https://stan.store/blog/what-is-a-product-led-model" target="_blank" rel="noopener noreferrer" class="portfolio-card group">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bubble font-bold text-[#28341A] bg-[#FAF5ED] px-2.5 py-0.5 rounded-full border border-[#28341A]">Stan Store</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#28341A] portfolio-arrow transition-transform"></i>
+            </div>
+            <h4 class="font-bubble font-bold text-sm sm:text-base text-[#28341A] group-hover:text-[#E87192] transition-colors mt-2">
+              What is a product-led model?
+            </h4>
+          </a>
+
+          <a href="https://stan.store/blog/why-linkedin-is-the-next-big-creator-opportunity" target="_blank" rel="noopener noreferrer" class="portfolio-card group">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bubble font-bold text-[#28341A] bg-[#FAF5ED] px-2.5 py-0.5 rounded-full border border-[#28341A]">Stan Store</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#28341A] portfolio-arrow transition-transform"></i>
+            </div>
+            <h4 class="font-bubble font-bold text-sm sm:text-base text-[#28341A] group-hover:text-[#E87192] transition-colors mt-2">
+              Why LinkedIn is the next big creator opportunity
+            </h4>
+          </a>
+
+          <a href="https://whop.com/blog/build-in-public/" target="_blank" rel="noopener noreferrer" class="portfolio-card group">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bubble font-bold text-[#28341A] bg-[#FAF5ED] px-2.5 py-0.5 rounded-full border border-[#28341A]">Whop</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#28341A] portfolio-arrow transition-transform"></i>
+            </div>
+            <h4 class="font-bubble font-bold text-sm sm:text-base text-[#28341A] group-hover:text-[#E87192] transition-colors mt-2">
+              The ultimate guide to #buildinpublic
+            </h4>
+          </a>
+
+          <a href="https://www.lemonsqueezy.com/blog/how-to-monetize-content" target="_blank" rel="noopener noreferrer" class="portfolio-card group">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bubble font-bold text-[#28341A] bg-[#FAF5ED] px-2.5 py-0.5 rounded-full border border-[#28341A]">Lemon Squeezy</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#28341A] portfolio-arrow transition-transform"></i>
+            </div>
+            <h4 class="font-bubble font-bold text-sm sm:text-base text-[#28341A] group-hover:text-[#E87192] transition-colors mt-2">
+              A complete guide: how to monetize your content
+            </h4>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- ==========================================
+           CATEGORY 03: MARTECH & AUTOMATION
+           ========================================== -->
+      <div class="bento-card-pink p-6 sm:p-10 space-y-6 reveal">
+        <div class="flex items-center justify-between border-b-2 border-[#28341A] pb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-[#FCD5DF] border-2 border-[#28341A] flex items-center justify-center text-lg">⚙️</span>
+            <div>
+              <span class="text-[11px] font-bubble font-bold uppercase text-[#E87192] tracking-wider">CATEGORY 03</span>
+              <h3 class="font-bubble font-black text-xl sm:text-3xl text-[#28341A] uppercase tracking-tight">
+                MARKETING, MARTECH &amp; AUTOMATION
+              </h3>
+            </div>
+          </div>
+          <span class="neo-sticker sticker-matcha hidden sm:inline-flex text-[11px]">B2B TECH</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <a href="https://www.klaviyo.com/blog/ecommerce-customer-segmentation-strategies" target="_blank" rel="noopener noreferrer" class="portfolio-card group">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bubble font-bold text-[#28341A] bg-[#E7EEDD] px-2.5 py-0.5 rounded-full border border-[#28341A]">Klaviyo</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#28341A] portfolio-arrow transition-transform"></i>
+            </div>
+            <h4 class="font-bubble font-bold text-sm sm:text-base text-[#28341A] group-hover:text-[#E87192] transition-colors mt-2">
+              8 customer segmentation strategies for ecommerce brands
+            </h4>
+          </a>
+
+          <a href="https://www.positional.com/blog/b2b-content-marketing-examples" target="_blank" rel="noopener noreferrer" class="portfolio-card group">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bubble font-bold text-[#28341A] bg-[#E7EEDD] px-2.5 py-0.5 rounded-full border border-[#28341A]">Positional</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#28341A] portfolio-arrow transition-transform"></i>
+            </div>
+            <h4 class="font-bubble font-bold text-sm sm:text-base text-[#28341A] group-hover:text-[#E87192] transition-colors mt-2">
+              B2B content marketing examples: 8 standout brands
+            </h4>
+          </a>
+
+          <a href="https://beomniscient.com/blog/b2b-saas-content-marketing/" target="_blank" rel="noopener noreferrer" class="portfolio-card group">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bubble font-bold text-[#28341A] bg-[#E7EEDD] px-2.5 py-0.5 rounded-full border border-[#28341A]">Omniscient Media</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#28341A] portfolio-arrow transition-transform"></i>
+            </div>
+            <h4 class="font-bubble font-bold text-sm sm:text-base text-[#28341A] group-hover:text-[#E87192] transition-colors mt-2">
+              The ultimate guide to B2B SaaS content marketing
+            </h4>
+          </a>
+
+          <a href="https://sproutsocial.com/insights/social-media-marketing-strategy/" target="_blank" rel="noopener noreferrer" class="portfolio-card group">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bubble font-bold text-[#28341A] bg-[#E7EEDD] px-2.5 py-0.5 rounded-full border border-[#28341A]">Sprout Social</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#28341A] portfolio-arrow transition-transform"></i>
+            </div>
+            <h4 class="font-bubble font-bold text-sm sm:text-base text-[#28341A] group-hover:text-[#E87192] transition-colors mt-2">
+              Building a bulletproof social media marketing strategy
+            </h4>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- ==========================================
+           CATEGORY 04: CASE STUDIES & CONTENT REFRESH
+           ========================================== -->
+      <div class="bento-card-pink p-6 sm:p-10 space-y-6 reveal">
+        <div class="flex items-center justify-between border-b-2 border-[#28341A] pb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-[#E7EEDD] border-2 border-[#28341A] flex items-center justify-center text-lg">📊</span>
+            <div>
+              <span class="text-[11px] font-bubble font-bold uppercase text-[#55683D] tracking-wider">CATEGORY 04</span>
+              <h3 class="font-bubble font-black text-xl sm:text-3xl text-[#28341A] uppercase tracking-tight">
+                CASE STUDIES &amp; RESURRECTION
+              </h3>
+            </div>
+          </div>
+          <span class="neo-sticker sticker-white hidden sm:inline-flex text-[11px]">DEEP DIVES</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          
+          <a href="https://www.hotjar.com/blog/customer-journey-mapping-guide/" target="_blank" rel="noopener noreferrer" class="portfolio-card group">
+            <span class="text-[11px] font-bubble font-bold text-[#28341A] bg-[#FAF5ED] px-2.5 py-0.5 rounded-full border border-[#28341A]">Hotjar</span>
+            <h4 class="font-bubble font-bold text-sm text-[#28341A] group-hover:text-[#E87192] transition-colors mt-2">
+              Customer journey mapping: definitive step-by-step framework
+            </h4>
+          </a>
+
+          <a href="https://thegood.com/insights/studio-m-case-study/" target="_blank" rel="noopener noreferrer" class="portfolio-card group">
+            <span class="text-[11px] font-bubble font-bold text-[#28341A] bg-[#FAF5ED] px-2.5 py-0.5 rounded-full border border-[#28341A]">The Good</span>
+            <h4 class="font-bubble font-bold text-sm text-[#28341A] group-hover:text-[#E87192] transition-colors mt-2">
+              Encouraging a test &amp; learn culture to keep innovation fresh
+            </h4>
+          </a>
+
+          <a href="https://www.shopify.com/blog/product-research" target="_blank" rel="noopener noreferrer" class="portfolio-card group">
+            <span class="text-[11px] font-bubble font-bold text-[#28341A] bg-[#FAF5ED] px-2.5 py-0.5 rounded-full border border-[#28341A]">Shopify Refresh</span>
+            <h4 class="font-bubble font-bold text-sm text-[#28341A] group-hover:text-[#E87192] transition-colors mt-2">
+              How to do product research: resurrected post with massive traffic jump
+            </h4>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 7: HARD PROOF (SERP TRAJECTORY) (#results)
+       With portfolio.png & portfolio1.png
+       ========================================================================= -->
+  <section id="results" class="defer-section py-16 sm:py-20 bg-white border-b-2 border-[#28341A]/85">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <!-- Section Title -->
+      <div class="text-center space-y-3 max-w-xl mx-auto reveal">
+        <span class="neo-sticker sticker-matcha text-xs">HARD NUMBERS &amp; CHARTS</span>
+        <h2 class="mega-title-genz text-[#28341A]">
+          NUMBERS <span class="bubble-title">DON'T LIE.</span>
+        </h2>
+        <p class="font-bubble text-base text-[#55683D] font-bold">
+          Actual client Google ranking jumps &amp; keyword traction graphs.
+        </p>
+      </div>
+
+      <!-- Case Study 01: MightyScout -->
+      <div class="bento-card p-6 sm:p-10 space-y-6 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#28341A] pb-4">
+          <div>
+            <span class="neo-sticker sticker-pink text-xs">CASE STUDY: MIGHTYSCOUT</span>
+            <h3 class="font-bubble font-black text-xl sm:text-2xl text-[#28341A] uppercase tracking-tight mt-2">
+              RANKING IN THE TOP 10 IN UNDER 30 DAYS
+            </h3>
+          </div>
+          <span class="neo-sticker sticker-matcha text-xs shrink-0 self-start sm:self-auto">
+            📈 15 PIECES CREATED
+          </span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-[#55683D] font-medium leading-relaxed">
+          Delivered a high-impact content sprint targeting high-volume, low-competition keywords. Managed 4 writers and editors. Reached top 10 Google rankings within the very first month.
+        </p>
+
+        <div class="rounded-2xl overflow-hidden border-2 border-[#28341A] bg-white shadow-[4px_4px_0px_#28341A] p-2">
+          <img 
+            src="assets/images/portfolio.webp" 
+            alt="MightyScout SEO Results" 
+            width="1100"
+            height="641"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-auto object-contain block rounded-xl"
+          >
+        </div>
+      </div>
+
+      <!-- Case Study 02: Price & Cost -->
+      <div class="bento-card p-6 sm:p-10 space-y-6 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#28341A] pb-4">
+          <div>
+            <span class="neo-sticker sticker-matcha text-xs">CASE STUDY: PRICE &amp; COST</span>
+            <h3 class="font-bubble font-black text-xl sm:text-2xl text-[#28341A] uppercase tracking-tight mt-2">
+              PAGE 1 GOOGLE RANKINGS FROM SCRATCH
+            </h3>
+          </div>
+          <span class="neo-sticker sticker-pink text-xs shrink-0 self-start sm:self-auto">
+            🏆 #1 ON KEY PHRASES
+          </span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-[#55683D] font-medium leading-relaxed">
+          Strategy and long-form articles that took a challenger tool from zero organic presence to beating massive competitors for high-intent SaaS keywords.
+        </p>
+
+        <div class="rounded-2xl overflow-hidden border-2 border-[#28341A] bg-white shadow-[4px_4px_0px_#28341A] p-2">
+          <img 
+            src="assets/images/portfolio1.webp" 
+            alt="Price & Cost SEO Results" 
+            width="1100"
+            height="629"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-auto object-contain block rounded-xl"
+          >
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 8: WHAT CLIENTS SAY (#testimonials) - "THE SLACK LEAKS"
+       Screenshots 1.png, 2.png, 3.png vertically stacked
+       ========================================================================= -->
+  <section id="testimonials" class="defer-section py-16 sm:py-20 bg-[#FAF5ED] border-b-2 border-[#28341A]/85">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <!-- Section Title -->
+      <div class="text-center space-y-3 max-w-xl mx-auto reveal">
+        <span class="neo-sticker sticker-hotpink text-xs">UNFILTERED FOUNDER REVIEWS</span>
+        <h2 class="mega-title-genz text-[#28341A]">
+          THE SLACK <span class="bubble-title">LEAKS.</span>
+        </h2>
+        <p class="font-bubble text-base text-[#55683D] font-semibold">
+          Messages from founders and content leads I've worked with.
+        </p>
+      </div>
+
+      <!-- Testimonial Showcase Container -->
+      <div class="space-y-8">
+        
+        <!-- Screenshot 1 -->
+        <div class="bento-card p-4 sm:p-6 bg-white reveal">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#28341A]/15">
+            <span class="neo-sticker sticker-pink text-[11px]">RECEIPT #01</span>
+            <span class="text-xs font-bubble font-bold text-[#9BB07D]">FOUNDER FEEDBACK ✨</span>
+          </div>
+          <div class="rounded-xl overflow-hidden border-2 border-[#28341A] shadow-sm">
+            <img 
+              src="assets/images/1.webp" 
+              alt="Client Feedback 1" 
+              width="1280"
+              height="720"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto object-contain block"
+            >
+          </div>
+        </div>
+
+        <!-- Screenshot 2 -->
+        <div class="bento-card p-4 sm:p-6 bg-white reveal">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#28341A]/15">
+            <span class="neo-sticker sticker-matcha text-[11px]">RECEIPT #02</span>
+            <span class="text-xs font-bubble font-bold text-[#E87192]">CONTENT MANAGER PRAISE 🔥</span>
+          </div>
+          <div class="rounded-xl overflow-hidden border-2 border-[#28341A] shadow-sm">
+            <img 
+              src="assets/images/2.webp" 
+              alt="Client Feedback 2" 
+              width="1116"
+              height="574"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto object-contain block"
+            >
+          </div>
+        </div>
+
+        <!-- Screenshot 3 -->
+        <div class="bento-card p-4 sm:p-6 bg-white reveal">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#28341A]/15">
+            <span class="neo-sticker sticker-white text-[11px]">RECEIPT #03</span>
+            <span class="text-xs font-bubble font-bold text-[#28341A]">AGENCY DIRECTOR 🚀</span>
+          </div>
+          <div class="rounded-xl overflow-hidden border-2 border-[#28341A] shadow-sm">
+            <img 
+              src="assets/images/3.webp" 
+              alt="Client Feedback 3" 
+              width="1110"
+              height="712"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto object-contain block"
+            >
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 9: PRE-NEWSLETTER CALL-OUT (LET ME GUESS...)
+       ========================================================================= -->
+  <section class="defer-section py-14 sm:py-16 bg-[#FFFDF9] border-b-2 border-[#28341A]/85 text-center">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-6 reveal">
+      <span class="neo-sticker sticker-pink text-xs">REALITY CHECK</span>
+      <h2 class="font-bubble font-black text-3xl sm:text-5xl text-[#28341A] uppercase tracking-tight">
+        LET ME GUESS...
+      </h2>
+      <p class="font-bubble font-bold text-base sm:text-lg text-[#55683D] leading-relaxed">
+        You're drowning in roadmap meetings, bug fixes, and feature releases. You don't have 12 hours a week to research, interview experts, and write copy that converts.
+      </p>
+      <div class="pt-2">
+        <a href="mailto:team@falconface.com" class="btn-theme-matcha text-xs py-3.5 px-8">
+          <span>Get in Touch →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 10: NEWSLETTER (#newsletter)
+       ========================================================================= -->
+  <section id="newsletter" class="py-16 pb-20 bg-[#FAF5ED] text-center">
+    <div class="max-w-2xl mx-auto px-4 space-y-6 reveal">
+      
+      <span class="neo-sticker sticker-hotpink text-xs">WEEKLY NOTES</span>
+
+      <h3 class="font-bubble font-bold text-2xl sm:text-4xl text-[#28341A] uppercase tracking-tight">
+        GET PRACTICAL CONTENT NOTES.
+      </h3>
+
+      <p class="font-bubble text-sm sm:text-base text-[#55683D] font-semibold leading-relaxed">
+        Short weekly emails on SaaS writing, SEO, and content strategy. No spam.
+      </p>
+
+      <form class="newsletter-form max-w-md mx-auto flex flex-col sm:flex-row gap-2 pt-2">
+        <input 
+          type="email" 
+          placeholder="Enter your email" 
+          required 
+          class="flex-1 px-4 py-3 rounded-xl bg-white border-2 border-[#28341A] text-xs sm:text-sm font-bubble font-bold text-[#28341A] shadow-[2px_2px_0px_#28341A] focus:outline-none focus:ring-2 focus:ring-[#9BB07D]"
+        >
+        <button type="submit" class="btn-theme-matcha text-xs py-3 px-6 shrink-0">
+          <span>Subscribe</span>
+        </button>
+      </form>
+
+      <div class="flex items-center justify-center space-x-6 text-[#28341A] text-sm pt-4 font-bubble font-bold">
+        <a href="https://www.linkedin.com/in/maheen-munawar/" target="_blank" rel="noopener noreferrer" class="hover:text-[#E87192] transition">LinkedIn</a>
+        <a href="https://www.facebook.com/profile.php?id=61592256345316" target="_blank" rel="noopener noreferrer" class="hover:text-[#E87192] transition">Facebook</a>
+        <a href="mailto:team@falconface.com" class="hover:text-[#E87192] transition">Email</a>
+      </div>
+
+    </div>
+  </section>
+  <!-- ══════════════════════════════════════
+       FIZZO-STYLE FOOTER (POWERED BY FALCONFACE)
+  ══════════════════════════════════════ -->
+  <footer id="fz-footer" role="contentinfo">
+    <!-- Top Curved Bulge Transition from #FAF5ED into #28341A -->
+    <div id="fz-footer-curve" aria-hidden="true"></div>
+
+    <!-- Horizontal Navigation Links with Indicator Dots -->
+    <nav class="fz-fnav" aria-label="Footer navigation">
+      <a href="#why-me">WHY ME</a>
+      <a href="#portfolio">PORTFOLIO</a>
+      <a href="#results">RESULTS</a>
+      <a href="#testimonials">REVIEWS</a>
+      <a href="mailto:team@falconface.com">CONTACT</a>
+    </nav>
+
+    <!-- Center Tilted Sticker Badge + Massive Animated Display Heading -->
+    <div class="fz-fcenter">
+      <svg class="fz-fbadge" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M 110,12 C 168,12 204,20 207,65 C 210,108 170,118 110,118 C 50,118 12,108 13,65 C 14,22 52,12 110,12 Z" fill="#28341A" stroke="#C7E0A4" stroke-width="6"/>
+        <text x="110" y="54" text-anchor="middle" dominant-baseline="middle" font-family="Anton, Impact, sans-serif" font-size="38" letter-spacing="1.5" fill="#FCD5DF">MAHEEN</text>
+        <text x="110" y="88" text-anchor="middle" dominant-baseline="middle" font-family="Anton, Impact, sans-serif" font-size="26" letter-spacing="2" fill="#FFFDF9">WORDSMITH</text>
+      </svg>
+
+      <h2 class="fz-ftitle" id="fz-foot-h" aria-label="Words that convert">
+        <span class="wl">
+          <span class="ch" style="--r:-5deg;--d:0.00s">W</span><span class="ch" style="--r:3deg;--d:0.04s">O</span><span class="ch" style="--r:-4deg;--d:0.08s">R</span><span class="ch" style="--r:4deg;--d:0.12s">D</span><span class="ch" style="--r:-3deg;--d:0.16s">S</span>&nbsp;<span class="ch" style="--r:5deg;--d:0.20s">T</span><span class="ch" style="--r:-4deg;--d:0.24s">H</span><span class="ch" style="--r:3deg;--d:0.28s">A</span><span class="ch" style="--r:-5deg;--d:0.32s">T</span>
+        </span>
+        <span class="wl wl-accent">
+          <span class="ch" style="--r:4deg;--d:0.18s">C</span><span class="ch" style="--r:-4deg;--d:0.22s">O</span><span class="ch" style="--r:5deg;--d:0.26s">N</span><span class="ch" style="--r:-3deg;--d:0.30s">V</span><span class="ch" style="--r:4deg;--d:0.34s">E</span><span class="ch" style="--r:-5deg;--d:0.38s">R</span><span class="ch" style="--r:3deg;--d:0.42s">T</span>
+        </span>
+      </h2>
+    </div>
+
+    <!-- Interactive Draggable Physics Badge Arena (3 Social + 4 Brand/Skill Sticker Discs) -->
+    <div id="fz-phys-arena" aria-label="Interactive badges and social links">
+      <!-- Social: LinkedIn -->
+      <a href="https://www.linkedin.com/in/maheen-munawar/" target="_blank" rel="noopener noreferrer" class="fz-phys-obj fz-phys-social" data-size="sm" aria-label="Maheen Munawar LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+        </svg>
+      </a>
+
+      <!-- Social: Facebook -->
+      <a href="https://www.facebook.com/profile.php?id=61592256345316" target="_blank" rel="noopener noreferrer" class="fz-phys-obj fz-phys-social" data-size="sm" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+        </svg>
+      </a>
+
+      <!-- Social: Email -->
+      <a href="mailto:team@falconface.com" class="fz-phys-obj fz-phys-social" data-size="sm" aria-label="Email Maheen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="3"/>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+      </a>
+
+      <!-- Sticker Disc 1: SaaS Copy -->
+      <div class="fz-phys-obj fz-phys-sticker" data-size="lg" role="img" aria-label="SaaS Copy">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="96" fill="#E87192" stroke="#FFFDF9" stroke-width="4"/>
+          <circle cx="100" cy="100" r="88" fill="none" stroke="#FFFDF9" stroke-width="2" stroke-dasharray="7 6"/>
+          <circle cx="100" cy="96" r="28" fill="#28341A" stroke="#C7E0A4" stroke-width="4"/>
+          <rect x="54" y="34" width="92" height="22" rx="11" fill="#28341A"/>
+          <text x="100" y="49" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="11.5" letter-spacing="1" fill="#FCD5DF">HIGH-INTENT</text>
+          <text x="100" y="148" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="20" letter-spacing="0.8" fill="#28341A">SAAS COPY</text>
+          <text x="100" y="164" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="8.5" font-weight="800" fill="#FFFDF9">NO FLUFF</text>
+        </svg>
+      </div>
+
+      <!-- Sticker Disc 2: SEO Sprint -->
+      <div class="fz-phys-obj fz-phys-sticker" data-size="lg" role="img" aria-label="SEO Sprint">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="96" fill="#9BB07D" stroke="#FFFDF9" stroke-width="4"/>
+          <circle cx="100" cy="100" r="88" fill="none" stroke="#28341A" stroke-width="2" stroke-dasharray="7 6"/>
+          <circle cx="100" cy="96" r="28" fill="#FAF5ED" stroke="#28341A" stroke-width="4"/>
+          <text x="100" y="103" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="20" fill="#28341A">#01</text>
+          <rect x="56" y="34" width="88" height="22" rx="11" fill="#28341A"/>
+          <text x="100" y="49" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="11.5" letter-spacing="1" fill="#C7E0A4">PAGE ONE</text>
+          <text x="100" y="148" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="20" letter-spacing="0.8" fill="#28341A">SEO SPRINT</text>
+          <text x="100" y="164" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="8" font-weight="800" fill="#28341A">RANK &amp; CONVERT</text>
+        </svg>
+      </div>
+
+      <!-- Sticker Disc 3: Email Flows -->
+      <div class="fz-phys-obj fz-phys-sticker" data-size="lg" role="img" aria-label="Email Flows">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="96" fill="#FFD90A" stroke="#FFFDF9" stroke-width="4"/>
+          <circle cx="100" cy="100" r="88" fill="none" stroke="#28341A" stroke-width="2" stroke-dasharray="7 6"/>
+          <circle cx="100" cy="96" r="27" fill="#28341A"/>
+          <text x="100" y="102" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="15" fill="#FFD90A">&lt;10M</text>
+          <rect x="54" y="34" width="92" height="22" rx="11" fill="#28341A"/>
+          <text x="100" y="49" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="11.5" letter-spacing="1" fill="#FFD90A">SOLD OUT</text>
+          <text x="100" y="148" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="19" letter-spacing="0.8" fill="#28341A">EMAIL FLOWS</text>
+          <text x="100" y="164" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="8" font-weight="800" fill="#28341A">LIFECYCLE COPY</text>
+        </svg>
+      </div>
+
+      <!-- Sticker Disc 4: Powered by FalconFace -->
+      <a href="https://falconface.com" target="_blank" rel="noopener noreferrer" class="fz-phys-obj fz-phys-sticker" data-size="lg" aria-label="Powered by FalconFace">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="96" fill="#FAF5ED" stroke="#9BB07D" stroke-width="5"/>
+          <circle cx="100" cy="100" r="88" fill="none" stroke="#28341A" stroke-width="2" stroke-dasharray="6 6"/>
+          <g transform="translate(69, 46) scale(0.072)">
+            <path d="M 227,21 L 848,21 L 847,25 L 835,38 L 677,192 L 267,191 L 86,393 L 69,415 L 55,428 L 38,450 L 31,455 L 26,463 L 22,464 L 20,461 L 21,246 L 112,135 L 222,23 L 226,22 Z" fill="#39d15f"/>
+            <path d="M 277,280 L 651,280 L 653,281 L 651,284 L 634,300 L 634,303 L 632,302 L 484,451 L 270,450 L 268,452 L 265,538 L 263,541 L 165,648 L 161,655 L 147,668 L 147,671 L 140,676 L 136,683 L 129,688 L 84,738 L 83,742 L 55,771 L 53,776 L 47,780 L 44,786 L 22,807 L 21,592 L 25,584 L 33,577 L 86,509 L 90,507 L 120,468 L 136,451 L 140,443 L 145,440 L 161,418 L 168,412 L 169,408 L 177,401 L 182,392 L 185,391 L 191,381 L 195,379 L 217,352 L 219,347 L 223,345 L 224,341 L 228,339 L 240,322 L 248,315 L 248,312 L 260,300 L 261,296 L 265,294 L 269,286 L 276,281 Z" fill="#029afd"/>
+          </g>
+          <text x="100" y="130" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="8.5" font-weight="800" letter-spacing="1.1" fill="#55683D">POWERED BY</text>
+          <text x="100" y="152" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="19" letter-spacing="0.8" fill="#28341A">FALCONFACE</text>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Bottom Copyright Bar -->
+    <div id="fz-fcopy">
+      &copy; 2026 Maheen Munawar &middot; Powered by <a href="https://falconface.com" target="_blank" rel="noopener noreferrer">FalconFace</a> &middot; <a href="mailto:team@falconface.com">team@falconface.com</a>
+    </div>
+  </footer>
+
+  <!-- Scripts (deferred Lucide runs cleanly on DOMContentLoaded) -->
+  <script src="assets/js/main.js" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
